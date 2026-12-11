@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="topbar">
+<div class="wrap bar-in">
+<div class="brand"><span class="mark" aria-hidden="true">◎</span><div><b>Token Launch Radar</b><span id="tagline"></span></div></div>
+<div class="controls">
+<div class="seg" role="group" aria-label="Mode"><button id="modeH" type="button">Human</button><button id="modeA" type="button">Agent</button></div>
+<button id="modeTheme" type="button" class="switch" aria-pressed="false" aria-label="Toggle light and dark theme"><span class="sw-ic sun">☀</span><span class="sw-ic moon">☾</span><i class="sw-knob"></i></button>
+<button id="modeMotion" type="button" class="pillbtn" aria-pressed="true">Motion on</button>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section class="hero">
+<p class="eyebrow">DefiLlama snapshot · <span id="asof"></span> · refitted in this page · no network</p>
+<h1>Every pre-token protocol,<br><span>ranked by launch value.</span></h1>
+<div id="humanIntro" class="human-only"></div>
+<section id="kpis" class="kpis"></section>
+<p id="formula" class="formula"></p>
+</section>
+<section id="chartsSec" aria-label="Charts">
+<div class="sec-head"><div><p class="eyebrow">Charts</p><h2>The evidence, up front</h2></div><p class="note">The size curve and the odds calibration, drawn from the fitted model. Agent mode adds the term tables behind them.</p></div>
+<div class="chartgrid"><figure class="panel" id="scatterWrap"></figure><figure class="panel" id="calibWrap"></figure></div>
+</section>
+<section id="terms" class="grid3 agent-only"></section>
+<section id="agentkit" class="card agent-only"></section>
+<nav class="tabs" id="tabs">
+<button data-tab="board" type="button">Board</button>
+<button data-tab="ledger" type="button">Ledger · all protocols</button>
+<button data-tab="live" type="button">Live tokens · priced comps</button>
+<button data-tab="model" type="button">Model &amp; validation</button>
+</nav>
+<section id="boardTab">
+<div class="bar" id="sandbox"></div>
+<div class="bar" id="filters"></div>
+<div id="cmpTray"></div>
+<div id="cards" class="human-only"></div>
+<div class="tblwrap agent-only"><table id="tbl"></table></div>
+<div class="bar" id="pager"></div>
+</section>
+<section id="ledgerTab" hidden>
+<div class="bar" id="ledgerBar"></div>
+<div class="tblwrap"><table id="ledgerTbl"></table></div>
+<div class="bar" id="ledgerPager"></div>
+</section>
+<section id="liveTab" hidden>
+<div class="tblwrap"><table id="liveTbl"></table></div>
+<p class="note" id="liveNote"></p>
+</section>
+<section id="modelTab" hidden>
+<div id="modelBody"></div>
+</section>
+<section id="acct" class="card"></section>
+<section id="checks" class="card"></section>
+<p class="note" id="foot"></p>
+</main>
+<dialog id="dlg"><div id="dlgBody"></div><div class="bar"><button id="dlgClose" type="button">Close</button></div></dialog>
+<script src="../data.js"></script>
+<script src="../model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
