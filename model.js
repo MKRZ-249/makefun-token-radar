@@ -1,4 +1,4 @@
-// Token Radar model, radar-5. The single source of the model: Node runs
+// Token Radar model, radar-6. The single source of the model: Node runs
 // this file for the board, and the dashboard loads the same file in the
 // browser and refits the value curve from the embedded peers, so the page
 // and the program can never disagree about what the model is.
@@ -15,8 +15,10 @@
 //
 // ODDS: a logistic model on the standalone protocols predicts the share
 // that records a token. Terms are tried in order, age curve, size,
-// growth, category token share, chain token share, chain count, no
-// listing date, placebo, brand count. A term stays only when Brier
+// category token share, chain token share, chain count, no listing
+// date, placebo, brand count, growth last. Growth is tried last so it
+// is judged on the kept set: tried third, before the kept terms
+// existed, it failed the gate and hid. A term stays only when Brier
 // improves by at least 1% on both parity folds and on walk-forward, with
 // AUC never falling more than 0.005 on any of them. Category and chain
 // shares are leave-one-out shares, so no protocol votes for itself. The
@@ -50,7 +52,7 @@
   'use strict';
 
   /** The label the dashboard shows beside the evidence. */
-  const MODEL_VERSION = 'radar-5';
+  const MODEL_VERSION = 'radar-6';
 
   /** How many live-token protocols the dashboard's Live token tab shows, largest market cap first. */
   const LIVE_ROWS = 24;
@@ -741,7 +743,7 @@
     // ---- Odds model ----
     const standalone = [...snapshot.protocols].filter(isStandalone).sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
     const ctx = oddsContext(snapshot, standalone, fallbackAge);
-    const termNames = ['age', 'size', 'growth', 'catShare', 'chainShare', 'chainCount', 'nodate', 'placebo', 'brandN'];
+    const termNames = ['age', 'size', 'catShare', 'chainShare', 'chainCount', 'nodate', 'placebo', 'brandN', 'growth'];
     const labels = standalone.map((p) => (isPreToken(p) ? 0 : 1));
     const allFeat = standalone.map((p) => oddsFeatureValues(p, snapshot.as_of, ctx));
     const foldA = standalone.map((_, i) => i % 2 === 0);

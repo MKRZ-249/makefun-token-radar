@@ -1,4 +1,4 @@
-// Token Radar entry, radar-5 (Node 22, standard library only).
+// Token Radar entry, radar-6 (Node 22, standard library only).
 //
 // The snapshot is read, two models are fitted from it, the board is
 // scored, and the output directory is filled in that order: board.json
@@ -93,7 +93,7 @@ writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEX
 
 process.stdout.write(
   `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside, ${radar.set_aside_size} pre-token set aside)\n` +
-    `token radar: model radar-5, curve peers ${model.curve_peers}, value terms kept: ${model.value_kept.join(', ') || 'none'}, odds terms kept: ${model.odds_kept.join(', ') || 'none'}, odds fold A ${model.odds_evals.fold_a.auc} / B ${model.odds_evals.fold_b.auc} / walk-forward ${model.odds_evals.walk_forward.auc} / five-fold ${model.odds_evals.five_fold.auc} AUC, range measured ${model.range.measured_lo}/${model.range.measured_hi} on ${model.range.wf_n} walk-forward peers, checksum ${radar.checksum}\n` +
+    `token radar: model radar-6, curve peers ${model.curve_peers}, value terms kept: ${model.value_kept.join(', ') || 'none'}, odds terms kept: ${model.odds_kept.join(', ') || 'none'}, odds fold A ${model.odds_evals.fold_a.auc} / B ${model.odds_evals.fold_b.auc} / walk-forward ${model.odds_evals.walk_forward.auc} / five-fold ${model.odds_evals.five_fold.auc} AUC, range measured ${model.range.measured_lo}/${model.range.measured_hi} on ${model.range.wf_n} walk-forward peers, checksum ${radar.checksum}\n` +
     `token radar: top 3: ${board.slice(0, 3).map((r) => `${r.rank}. ${r.slug} $${r.implied_value_usd} (curve $${r.curve_value_usd}, odds ${r.token_odds}, ${r.verdict})`).join('; ')}\n` +
     `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'model.js')}, ${join(out, 'dashboard')} (${dashCopied.length} files), ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
 );
