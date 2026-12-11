@@ -59,6 +59,8 @@ mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'board.json'), `${JSON.stringify({ rows: board })}\n`);
 writeFileSync(join(out, 'data.js'), dataScript(radar));
 copyFileSync(join(here, 'model.js'), join(out, 'model.js'));
+copyFileSync(join(here, 'skill.md'), join(out, 'skill.md'));
+copyFileSync(join(here, 'mcp.json'), join(out, 'mcp.json'));
 
 /** Copy one directory's regular files into `to`, skipping names that start with a dot. */
 function copyFiles(from: string, to: string): string[] {
@@ -95,5 +97,5 @@ process.stdout.write(
   `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside, ${radar.set_aside_size} pre-token set aside)\n` +
     `token radar: model radar-6, curve peers ${model.curve_peers}, value terms kept: ${model.value_kept.join(', ') || 'none'}, odds terms kept: ${model.odds_kept.join(', ') || 'none'}, odds fold A ${model.odds_evals.fold_a.auc} / B ${model.odds_evals.fold_b.auc} / walk-forward ${model.odds_evals.walk_forward.auc} / five-fold ${model.odds_evals.five_fold.auc} AUC, range measured ${model.range.measured_lo}/${model.range.measured_hi} on ${model.range.wf_n} walk-forward peers, checksum ${radar.checksum}\n` +
     `token radar: top 3: ${board.slice(0, 3).map((r) => `${r.rank}. ${r.slug} $${r.implied_value_usd} (curve $${r.curve_value_usd}, odds ${r.token_odds}, ${r.verdict})`).join('; ')}\n` +
-    `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'model.js')}, ${join(out, 'dashboard')} (${dashCopied.length} files), ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
+    `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'model.js')}, ${join(out, 'skill.md')}, ${join(out, 'mcp.json')}, ${join(out, 'dashboard')} (${dashCopied.length} files), ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
 );
